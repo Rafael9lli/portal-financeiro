@@ -293,7 +293,7 @@ input[type=file]{padding:9px 10px}
     <div id="a-erro" hidden><h1>Não foi possível abrir</h1><p id="a-erro-t"></p><button class="btn" type="button" onclick="location.reload()">Tentar de novo</button></div>
     <form id="a-login" hidden novalidate>
       <h1>Entrar</h1>
-      <p>Use o e-mail e a senha do usuário que você criou no Supabase.</p>
+      <p>Use o seu e-mail e a senha que você criou no convite.</p>
       <label>E-mail<input id="a-email" type="email" autocomplete="username" required></label>
       <label>Senha<input id="a-senha" type="password" autocomplete="current-password" required></label>
       <p class="err" id="a-err" role="alert"></p>
@@ -301,8 +301,8 @@ input[type=file]{padding:9px 10px}
       <button class="linkbtn" type="button" id="a-esqueci">Esqueci minha senha</button>
     </form>
     <form id="a-nova" hidden novalidate>
-      <h1>Criar nova senha</h1>
-      <p>Escolha uma senha nova para entrar no portal.</p>
+      <h1>Criar sua senha</h1>
+      <p>Escolha a senha que você vai usar para entrar no portal (mínimo de 8 caracteres).</p>
       <label>Nova senha<input id="a-n1" type="password" autocomplete="new-password" minlength="8" required></label>
       <label>Repita a senha<input id="a-n2" type="password" autocomplete="new-password" minlength="8" required></label>
       <p class="err" id="a-nerr" role="alert"></p>
@@ -509,7 +509,7 @@ const ordem = (a, b) => a.vencimento < b.vencimento ? -1 : a.vencimento > b.venc
 const ehCartao = i => i.grupo === 'cartao';
 
 const CFG = window.PORTAL_CONFIG || {};
-let sb = null, sessao = null, modoAuth = 'carregando';
+let sb = null, sessao = null, modoAuth = 'carregando', senhaDefinida = false;
 let items = [], loaded = false, carregando = null;
 const itensCache = new Map(); let planos = null, fatAtual = null;
 let filtro = 'todas', busca = '', cur = ym(HOJE), undoFn = null, toastTimer = 0, importacao = null;
@@ -1125,7 +1125,7 @@ $('#a-nova').addEventListener('submit', async e => {
   if (a.length < 8) { $('#a-nerr').textContent = 'Use pelo menos 8 caracteres.'; return; }
   if (a !== b) { $('#a-nerr').textContent = 'As duas senhas não são iguais.'; return; }
   $('#a-nok').disabled = true;
-  try { const {error} = await sb.auth.updateUser({password: a}); if (error) throw error; $('#a-n1').value = $('#a-n2').value = ''; history.replaceState(null, '', location.pathname); entrarNoApp(); toast('Senha alterada'); }
+  try { const {error} = await sb.auth.updateUser({password: a}); if (error) throw error; senhaDefinida = true; $('#a-n1').value = $('#a-n2').value = ''; history.replaceState(null, '', location.pathname); entrarNoApp(); toast('Senha salva'); }
   catch (err) { $('#a-nerr').textContent = 'Não foi possível salvar a senha: ' + textoErro(err); }
   $('#a-nok').disabled = false;
 });
@@ -1139,6 +1139,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 (function iniciar() {
+  // Links de convite e de recuperação chegam com type=invite/recovery no endereço: nesses casos a pessoa cria a senha primeiro.
+  const pedeSenha = /(^|[#&?])type=(invite|recovery)(&|$)/.test(location.hash + '&' + location.search);
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return telaAuth('setup');
   if (!window.supabase || typeof window.supabase.createClient !== 'function') return telaAuth('erro', 'Não foi possível carregar o Supabase. Verifique a conexão e recarregue a página.');
   try { sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}}); }
@@ -1146,7 +1148,7 @@ document.addEventListener('visibilitychange', () => {
   telaAuth('carregando');
   sb.auth.onAuthStateChange((ev, s) => {
     setTimeout(() => {
-      if (ev === 'PASSWORD_RECOVERY') { sessao = s; return telaAuth('nova-senha'); }
+      if (ev === 'PASSWORD_RECOVERY' || (pedeSenha && s && modoAuth !== 'app' && modoAuth !== 'nova-senha' && !senhaDefinida)) { sessao = s; return telaAuth('nova-senha'); }
       if (ev === 'SIGNED_OUT' || !s) { sessao = null; if (modoAuth !== 'login') telaAuth('login'); return; }
       const trocou = !sessao || sessao.user.id !== s.user.id; sessao = s;
       if (modoAuth === 'nova-senha') return;

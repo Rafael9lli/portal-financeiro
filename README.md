@@ -8,7 +8,7 @@ Painel pessoal de contas e vencimentos: faturas de cartão com os lançamentos, 
 ## Configuração (uma vez só)
 
 1. **Banco:** no Supabase, abra o **SQL Editor**, cole o conteúdo de [`supabase/schema.sql`](supabase/schema.sql) e clique em **Run**.
-2. **Seu usuário:** em **Authentication › Users**, clique em **Add user › Create new user**, informe e-mail e senha e marque **Auto Confirm User**.
+2. **Seu usuário:** em **Authentication › Users**, clique em **Add user › Send invitation** e informe seu e-mail. O convite chega por e-mail; ao abrir o link, o site pede para você criar a senha. (Ou use **Create new user** com e-mail e senha e marque **Auto Confirm User**.)
 3. **Fechar cadastros:** em **Authentication › Sign In / Providers**, desligue **Allow new users to sign up**. Assim só o seu usuário existe.
 4. **Endereço do site:** em **Authentication › URL Configuration**, coloque em **Site URL** o endereço do GitHub Pages (ex.: `https://SEU-USUARIO.github.io/portal-financeiro/`). Isso é usado no "Esqueci minha senha".
 5. **Chaves:** copie a **Project URL** e a chave pública (**anon** ou **publishable**), no botão **Connect** do painel ou em **Project Settings › API Keys**, para o arquivo [`config.js`](config.js).
