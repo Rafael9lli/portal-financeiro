@@ -274,6 +274,7 @@ input[type=file]{padding:9px 10px}
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
   <symbol id="i-top" viewBox="0 0 24 24"><path d="M4 6h12M4 12h16M4 18h8"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></symbol>
 </svg>
 
 <!-- Login, configuração e nova senha -->
@@ -306,7 +307,8 @@ input[type=file]{padding:9px 10px}
       <label>Nova senha<input id="a-n1" type="password" autocomplete="new-password" minlength="8" required></label>
       <label>Repita a senha<input id="a-n2" type="password" autocomplete="new-password" minlength="8" required></label>
       <p class="err" id="a-nerr" role="alert"></p>
-      <button class="btn pri" id="a-nok">Salvar nova senha</button>
+      <button class="btn pri" id="a-nok">Salvar senha</button>
+      <button class="linkbtn" type="button" id="a-ncancel" hidden>Cancelar e voltar ao painel</button>
     </form>
   </div>
 </div>
@@ -316,6 +318,7 @@ input[type=file]{padding:9px 10px}
   <header class="top">
     <div class="brand"><span class="logo">R$</span>Minhas finanças</div>
     <div class="user"><small id="u-email"></small><span class="avatar" id="u-ini" aria-hidden="true"></span>
+      <button class="icon-btn" id="trocar-senha" aria-label="Alterar senha" title="Alterar senha"><svg class="ico"><use href="#i-key"/></svg></button>
       <button class="icon-btn" id="sair2" aria-label="Sair" title="Sair"><svg class="ico"><use href="#i-power"/></svg></button></div>
   </header>
   <div class="shell">
@@ -1125,12 +1128,14 @@ $('#a-nova').addEventListener('submit', async e => {
   if (a.length < 8) { $('#a-nerr').textContent = 'Use pelo menos 8 caracteres.'; return; }
   if (a !== b) { $('#a-nerr').textContent = 'As duas senhas não são iguais.'; return; }
   $('#a-nok').disabled = true;
-  try { const {error} = await sb.auth.updateUser({password: a}); if (error) throw error; senhaDefinida = true; $('#a-n1').value = $('#a-n2').value = ''; history.replaceState(null, '', location.pathname); entrarNoApp(); toast('Senha salva'); }
+  try { const {error} = await sb.auth.updateUser({password: a}); if (error) throw error; senhaDefinida = true; $('#a-n1').value = $('#a-n2').value = ''; $('#a-ncancel').hidden = true; history.replaceState(null, '', location.pathname); entrarNoApp(); toast('Senha salva'); }
   catch (err) { $('#a-nerr').textContent = 'Não foi possível salvar a senha: ' + textoErro(err); }
   $('#a-nok').disabled = false;
 });
 async function sair() { try { await sb.auth.signOut(); } catch (e) {} items = []; loaded = false; itensCache.clear(); planos = null; telaAuth('login'); }
 $('#sair').addEventListener('click', sair); $('#sair2').addEventListener('click', sair);
+$('#trocar-senha').addEventListener('click', () => { telaAuth('nova-senha'); $('#a-nerr').textContent = ''; $('#a-ncancel').hidden = false; setTimeout(() => $('#a-n1').focus(), 0); });
+$('#a-ncancel').addEventListener('click', () => { $('#a-ncancel').hidden = true; $('#a-n1').value = $('#a-n2').value = ''; entrarNoApp(); });
 
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || modoAuth !== 'app') return;
