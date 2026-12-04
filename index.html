@@ -200,10 +200,45 @@ input[type=file]{padding:9px 10px}
 .cats .tr{height:10px;background:transparent}
 .cats .tr i{display:block;height:100%;background:var(--acc);border-radius:0 4px 4px 0;min-width:3px}
 .cats .v{font-weight:700;white-space:nowrap}
+.cats li.sec{display:block}
+h4.sec,.cats h4{font-size:15px;font-weight:800;margin:6px 0 2px}
+.dest-bar{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--line2);margin:8px 0 12px}
+.dest-bar i{display:block;height:100%;min-width:2px}
+.dest-lista{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.dest-lista li{display:grid;grid-template-columns:12px minmax(0,1fr) auto 44px;gap:10px;align-items:center;font-size:14.5px}
+.dest-lista .dot{width:12px;height:12px;border-radius:3px}
+.dest-lista small{color:var(--ink2);font-size:12.5px;font-weight:600}
+.dest-lista .v{font-weight:800;text-align:right;white-space:nowrap}
+.dest-lista .p{color:var(--ink2);text-align:right;font-size:13px}
+.dest-lista .indef span:nth-child(2){color:var(--ink2)}
+.dest-pe{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);font-size:14px;color:var(--ink2)}
+.dest-pe b{color:var(--ink)}
+.sv-g{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:14px;margin:12px 0 4px;color:var(--ink)}
+.sv-g:first-child{margin-top:4px}
+.sv-l{list-style:none;margin:0;padding:0}
+.sv-l li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.sv-l li>span{min-width:0}
+.sv-n{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-l small{display:block;color:var(--ink2);font-size:12.5px}
+.sv-l .pill{padding:0 8px;font-size:11.5px}
+.sv-l b{white-space:nowrap}
+.df-filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.df-filtros input{flex:1 1 220px;min-height:40px}
+.dest-sel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:0 6px 0 10px;background:#fff;min-height:34px;max-width:100%;cursor:pointer}
+.dest-sel i{width:10px;height:10px;border-radius:50%;background:var(--c,#b9bccb);flex:none}
+.dest-sel select{border:0;min-height:32px;padding:2px 2px;font-size:13.5px;font-weight:700;background:transparent;width:auto;color:var(--ink);cursor:pointer}
+.dest-sel select:focus{outline:none}
+.dest-sel:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.dest-sel small{font-size:11px;color:var(--ink3);font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding-right:4px}
+.dest-sel.f-sug{border-style:dashed;border-color:#c9cbe0}
+.dest-sel.f-sug select{font-weight:600;color:var(--ink2)}
+.lanc .nota{color:var(--acc-d);font-style:italic}
+h4.rap{margin-top:16px}
+.lanc.rapida li:last-child{border-bottom:0}
 #df-b h4{font-size:15px;font-weight:800;margin:18px 0 2px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
 #df-b h4 span{font-size:13px;color:var(--ink2);font-weight:600}
 .lanc{list-style:none;margin:0;padding:0}
-.lanc li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.lanc li{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line2);align-items:center}
 .lanc .ld{color:var(--ink2);font-size:13.5px;white-space:nowrap}
 .lanc b{display:block;font-weight:700;overflow-wrap:anywhere}
 .lanc small{display:block;font-size:12.5px;color:var(--ink2)}
@@ -223,9 +258,9 @@ input[type=file]{padding:9px 10px}
 .auth code{background:var(--line2);padding:1px 6px;border-radius:6px;font-size:13px}
 .auth ol{color:var(--ink2);padding-left:20px;margin:0;display:grid;gap:6px;font-size:14px}
 
-#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 30px));visibility:hidden;background:var(--ink);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;transition:transform .25s ease,visibility .25s;z-index:30;max-width:calc(100vw - 24px);box-shadow:0 12px 30px rgba(24,28,60,.3)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 30px));visibility:hidden;background:var(--ink);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;transition:transform .25s ease,visibility .25s;z-index:30;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 12px 30px rgba(24,28,60,.3)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
-#toast button{min-height:38px;border:0;background:transparent;color:#c9c5ff;font-weight:800;padding:0 10px}
+#toast button{min-height:38px;border:0;background:transparent;color:#c9c5ff;font-weight:800;padding:0 10px;white-space:nowrap;flex:none}
 
 @media(prefers-reduced-motion:reduce){#toast,#tip{transition:none}}
 @media(max-width:1180px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -251,7 +286,9 @@ input[type=file]{padding:9px 10px}
   .act{grid-column:2;justify-content:flex-start}
   .two{grid-template-columns:minmax(0,1fr)}
   .cats li{grid-template-columns:minmax(0,110px) minmax(0,1fr) auto}
-  .lanc li{grid-template-columns:48px minmax(0,1fr) auto;gap:2px 10px}
+  .lanc li{grid-template-columns:48px minmax(0,1fr) auto;gap:4px 10px}
+  .lanc .dest-sel{grid-column:2/-1;justify-self:start}
+  .dest-lista li{grid-template-columns:12px minmax(0,1fr) auto 38px}
   .chart{height:180px}
 }
 </style>
@@ -274,6 +311,8 @@ input[type=file]{padding:9px 10px}
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
   <symbol id="i-top" viewBox="0 0 24 24"><path d="M4 6h12M4 12h16M4 18h8"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10.5 9.2 4.5 2.8-4.5 2.8z"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></symbol>
 </svg>
 
@@ -326,6 +365,7 @@ input[type=file]{padding:9px 10px}
       <button data-go="topo" aria-current="true" aria-label="Painel" title="Painel"><svg class="ico"><use href="#i-grid"/></svg></button>
       <button data-go="lista" aria-label="Contas do mês" title="Contas do mês"><svg class="ico"><use href="#i-list"/></svg></button>
       <button data-go="cartoes" aria-label="Faturas dos cartões" title="Faturas dos cartões"><svg class="ico"><use href="#i-card"/></svg></button>
+      <button data-go="destino" aria-label="Para onde foi o dinheiro" title="Para onde foi o dinheiro"><svg class="ico"><use href="#i-tag"/></svg></button>
       <button data-go="meses" aria-label="Próximos meses" title="Próximos meses"><svg class="ico"><use href="#i-bars"/></svg></button>
       <button data-go="backup" aria-label="Backup e importação" title="Backup e importação"><svg class="ico"><use href="#i-down"/></svg></button>
       <button class="sair" id="sair" aria-label="Sair" title="Sair"><svg class="ico"><use href="#i-power"/></svg></button>
@@ -365,6 +405,20 @@ input[type=file]{padding:9px 10px}
           <div class="card-h"><h2 id="h-cartoes"><span class="badge-ico"><svg class="ico"><use href="#i-card"/></svg></span>Faturas dos cartões</h2></div>
           <div class="big num" id="cart-tot">–</div><div class="bigc" id="cart-c">&nbsp;</div>
           <ul class="blist" id="cart-l"></ul>
+        </section>
+      </div>
+
+      <div class="grid">
+        <section class="card" id="destino" aria-labelledby="h-destino">
+          <div class="card-h"><h2 id="h-destino"><span class="badge-ico"><svg class="ico"><use href="#i-tag"/></svg></span>Para onde foi o dinheiro dos cartões</h2>
+            <button class="btn sm quiet" id="dest-abrir" hidden>Ver lançamentos</button></div>
+          <p class="m" id="dest-sub"></p>
+          <div id="dest-corpo"></div>
+        </section>
+        <section class="card" id="servicos" aria-labelledby="h-serv">
+          <div class="card-h"><h2 id="h-serv"><span class="badge-ico"><svg class="ico"><use href="#i-play"/></svg></span>Assinaturas e serviços</h2></div>
+          <p class="m" id="serv-sub"></p>
+          <div id="serv-corpo"></div>
         </section>
       </div>
 
@@ -454,8 +508,9 @@ input[type=file]{padding:9px 10px}
   <div class="dfh"><div><h3 id="df-t"></h3><p class="m" id="df-s"></p></div><button class="x" data-close aria-label="Fechar">×</button></div>
   <div class="acts left" id="df-acts"></div>
   <p class="m" id="df-nota"></p>
+  <div id="df-dest"></div>
   <ul class="cats" id="df-cats"></ul>
-  <input id="df-q" type="search" placeholder="Buscar nesta fatura" aria-label="Buscar nesta fatura">
+  <div class="df-filtros" id="df-filtros" hidden><input id="df-q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento"><button class="chip" id="df-so" aria-pressed="false" type="button">Só a definir</button></div>
   <div id="df-b"></div>
 </div></dialog>
 
@@ -521,8 +576,11 @@ for (const sel of ['#f-cat']) $(sel).innerHTML = CATS.map(c => `<option>${esc(c)
 for (const sel of ['#f-forma', '#p-forma']) $(sel).innerHTML = FORMAS.map(c => `<option value="${esc(c)}">${c ? esc(c) : '—'}</option>`).join('');
 
 /* ---------- mensagens ---------- */
-function toast(msg, undo) {
-  $('#toast-t').textContent = msg; undoFn = undo || null; $('#toast-b').hidden = !undo;
+function toast(msg, undo, rotulo) {
+  // Com uma janela aberta, o resto da página fica inativo: o aviso vai para dentro dela para o botão funcionar.
+  const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body;
+  if ($('#toast').parentNode !== host) host.appendChild($('#toast'));
+  $('#toast-t').textContent = msg; undoFn = undo || null; $('#toast-b').hidden = !undo; $('#toast-b').textContent = rotulo || 'Desfazer';
   $('#toast').classList.add('on'); clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('#toast').classList.remove('on'), 6000);
 }
@@ -576,8 +634,9 @@ async function carregar() {
   if (carregando) return carregando;
   carregando = (async () => {
     try {
-      const rows = await listar('contas');
+      const [rows, ce, rg, cf] = await Promise.all([listar('contas'), lerDoc('itens', 'centros').catch(() => null), lerDoc('itens', 'regras').catch(() => null), lerDoc('itens', 'config').catch(() => null)]);
       items = rows.map(r => ({...r.data, id: r.id})).filter(i => i.vencimento);
+      escolhas = ce || {}; regras = rg || {}; aplicarConfig(cf); cacheMes.clear();
       loaded = true; $('#estado').textContent = '';
     } catch (e) {
       loaded = true; $('#estado').textContent = 'Não foi possível ler seus dados agora. ' + msgErro(e).replace('Não foi possível salvar agora. ', '');
@@ -688,7 +747,7 @@ function render() {
     kpi('#k4', fm(soma(mesmoDia)), `${wd(d0)}, ${dm(d0)} · ${mesmoDia.length > 1 ? mesmoDia.length + ' contas' : pend[0].titulo}`);
   } else kpi('#k4', loaded ? '–' : '–', loaded ? (atual || cur > ym(HOJE) ? 'Nada a vencer neste mês' : 'Mês já passou') : '');
 
-  renderCartoes(v); renderTop5(v);
+  renderCartoes(v); renderTop5(v); renderPainelCartoes();
 
   const ok = i => (filtro === 'todas' || (filtro === 'cartoes' ? ehCartao(i) : !ehCartao(i))) &&
     (!busca || `${i.titulo} ${i.categoria} ${i.obs || ''}`.toLowerCase().includes(busca));
@@ -947,6 +1006,7 @@ for (const c of document.querySelectorAll('.chip')) c.addEventListener('click', 
   filtro = c.dataset.f; for (const o of document.querySelectorAll('.chip')) o.setAttribute('aria-pressed', String(o === c)); render(); });
 $('#busca').addEventListener('input', e => { busca = e.target.value.trim().toLowerCase(); render(); });
 $('#toast-b').addEventListener('click', () => { const f = undoFn; undoFn = null; $('#toast').classList.remove('on'); if (f) f(); });
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => { if ($('#toast').parentNode === d) document.body.appendChild($('#toast')); });
 function irPara(alvo) {
   const el = alvo === 'topo' ? $('#topo') : $('#' + alvo); if (el) el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   for (const b of document.querySelectorAll('.side [data-go]')) b.setAttribute('aria-current', String(b.dataset.go === alvo));
@@ -988,52 +1048,292 @@ async function carregarItens(it) {
   }
   itensCache.set(it.id, r); return r;
 }
-async function abrirFatura(it) {
-  fatAtual = it; const [y, m] = ym(it.vencimento).split('-').map(Number), s = st(it);
-  $('#df-t').textContent = it.titulo;
-  $('#df-s').textContent = `${MES[m - 1]} de ${y} · vence ${dm(it.vencimento)} · ${fm(it.valor)}${it.estimado ? ' (parcial)' : ''} · ${ROTULO[s]}`;
-  $('#df-acts').innerHTML = (s === 'pago' ? `<button class="btn sm" data-undo="${esc(it.id)}">Desfazer pagamento</button>` : `<button class="btn sm pri" data-pay="${esc(it.id)}">Marcar como pago</button>`) + `<button class="btn sm" data-edit="${esc(it.id)}">Editar</button>`;
-  $('#df-q').value = ''; $('#df-q').hidden = true; $('#df-cats').innerHTML = ''; $('#df-nota').textContent = '';
+/* CENTROS:INICIO */
+// Destino de cada gasto do cartão: para quem foi a compra. Os destinos e as regras da leitura inicial
+// ficam no seu banco (documento de configuração), não neste código. O que você escolhe na tela vale mais que qualquer regra.
+const PALETA = ['#0f8f7f', '#e2771b', '#2b6fd6', '#cc3d7f', '#8a63f0'];
+const COR_INDEFINIDO = '#b9bccb';
+const PADRAO_CFG = {
+  centros: [{k: 'casa', nome: 'Casa'}, {k: 'pessoal', nome: 'Pessoal'}, {k: 'trabalho', nome: 'Trabalho'}],
+  sugestoes: [],
+  porCategoria: {'Mercado': ['casa'], 'Restaurante': ['casa'], 'Saúde': ['casa'], 'Pet': ['casa'], 'Academia': ['pessoal'], 'Games': ['pessoal']},
+  servicos: [
+    ['ANTHROPIC|CLAUDE', 'Anthropic (Claude)', 'IA e software'], ['OPENAI|CHATGPT', 'OpenAI (ChatGPT)', 'IA e software'], ['CANVA', 'Canva', 'IA e software'],
+    ['GITHUB', 'GitHub', 'IA e software'], ['NOTION', 'Notion', 'IA e software'], ['ADOBE', 'Adobe', 'IA e software'], ['MICROSOFT', 'Microsoft', 'IA e software'],
+    ['NETFLIX', 'Netflix', 'Streaming e games'], ['HBO', 'HBO Max', 'Streaming e games'], ['DISNEY', 'Disney+', 'Streaming e games'],
+    ['AMAZON PRIME|PRIME VIDEO', 'Amazon Prime', 'Streaming e games'], ['SPOTIFY', 'Spotify', 'Streaming e games'], ['YOUTUBE', 'YouTube', 'Streaming e games'],
+    ['APPLE', 'Apple (iCloud e apps)', 'Streaming e games'], ['PLAYSTATI', 'PlayStation', 'Streaming e games'],
+  ],
+};
+let CENTROS = {}, ORDEM_CENTROS = [], SUGESTOES = [], POR_CATEGORIA = {}, SERVICOS = [];
+const rx = p => { try { return new RegExp(p); } catch (e) { return null; } };
+function aplicarConfig(cfg) {
+  const c = cfg && Array.isArray(cfg.centros) && cfg.centros.length ? cfg : PADRAO_CFG;
+  CENTROS = Object.fromEntries(c.centros.map((x, i) => [x.k, {nome: x.nome, cor: x.cor || PALETA[i % PALETA.length]}]));
+  ORDEM_CENTROS = c.centros.map(x => x.k);
+  SUGESTOES = (c.sugestoes || []).map(([p, centro, nota, fonte]) => [rx(p), centro || '', nota || '', fonte]).filter(x => x[0] && (!x[1] || CENTROS[x[1]]));
+  POR_CATEGORIA = c.porCategoria || {};
+  SERVICOS = (c.servicos && c.servicos.length ? c.servicos : PADRAO_CFG.servicos).map(([p, nome, grupo]) => [rx(p), nome, grupo]).filter(x => x[0]);
+}
+aplicarConfig(null);
+const semAcento = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+const IGNORAR = new Set(['EBN', 'BRS', 'JIM', 'COM', 'BPG', 'IFD', 'PAG', 'WWW']);
+function comerciante(desc) {
+  const t = semAcento(desc).replace(/\(.*?\)/g, ' ').replace(/[^A-Z]+/g, ' ').trim().split(/\s+/).filter(w => w.length >= 3 && !IGNORAR.has(w));
+  if (!t.length) return semAcento(desc).trim().slice(0, 20);
+  const n = (t[0] === 'SHOPEE' || t[0].length < 5) && t[1] ? 2 : 1;
+  return t.slice(0, n).map(w => w.slice(0, 9)).join(' ');
+}
+function sugerir(x) {
+  const d = semAcento(x.desc);
+  for (const [re, c, nota, fonte] of SUGESTOES) if (re.test(d)) return {c, nota, f: c ? (fonte || 'sugestao') : 'sugestao'};
+  const p = POR_CATEGORIA[x.cat || ''];
+  if (p && (!p[0] || CENTROS[p[0]])) return {c: p[0] || '', nota: p[1] || '', f: p[0] ? (p[2] || 'sugestao') : 'sugestao'};
+  return {c: '', nota: '', f: 'sugestao'};
+}
+const ehPagamento = x => x.tipo === 'Pagamento';
+const ehIOF = x => /^IOF|IOF\b/.test(semAcento(x.desc)) || x.cat === 'Impostos (IOF)';
+const ehExterior = x => /US\$|U\$S|EUR |GBP/.test(String(x.desc)) || /\((?:EUA|GBR)\)|SAN FRANCISCO|CIUDAD DEL ESTE/i.test(String(x.cidade || ''));
+// Chave estável de um lançamento: a mesma compra parcelada tem a mesma chave em todos os meses.
+function chavesDe(fatKey, itens) {
+  const base = itens.map(x => {
+    const tot = x.parc ? String(x.parc).split('/')[1] : '';
+    return [fatKey, x.cartao || '', x.data || '', semAcento(x.desc).replace(/\s+/g, ' ').trim(), tot ? 'p' + tot : (+x.valor || 0).toFixed(2)].join('|');
+  });
+  const grupos = new Map();
+  base.forEach((b, i) => { if (!grupos.has(b)) grupos.set(b, []); grupos.get(b).push(i); });
+  const out = new Array(itens.length);
+  for (const [b, idx] of grupos) idx.slice().sort((a, c) => ((+itens[c].valor || 0) - (+itens[a].valor || 0)) || a - c).forEach((i, n) => { out[i] = b + '#' + n; });
+  return out;
+}
+// Classifica os lançamentos de uma fatura: escolha sua > regra sua por estabelecimento > leitura inicial.
+function classificar(fatKey, itens, escolhas, regras) {
+  const valido = c => c && c !== '-' && CENTROS[c] ? c : '';
+  const ch = chavesDe(fatKey, itens);
+  const r = itens.map((x, i) => {
+    if (ehPagamento(x)) return {x, chave: ch[i], c: null, f: 'pagamento', nota: ''};
+    const e = escolhas && escolhas[ch[i]];
+    if (e) return {x, chave: ch[i], c: valido(e), f: 'voce', nota: ''};
+    const rg = regras && regras[comerciante(x.desc)];
+    if (rg) return {x, chave: ch[i], c: valido(rg), f: 'voce', nota: ''};
+    return {x, chave: ch[i], ...sugerir(x)};
+  });
+  // IOF acompanha a compra no exterior do mesmo dia (ou a mais próxima antes dela).
+  for (const o of r) {
+    if (o.f === 'voce' || !ehIOF(o.x)) continue;
+    const ext = r.filter(p => p !== o && !ehIOF(p.x) && !ehPagamento(p.x) && ehExterior(p.x) && (p.x.data || '') <= (o.x.data || ''))
+      .sort((a, b) => (b.x.data || '').localeCompare(a.x.data || ''))[0];
+    if (ext) { o.c = ext.c; o.f = ext.f === 'voce' ? 'voce' : 'sugestao'; o.nota = 'IOF da compra ' + comerciante(ext.x.desc); }
+  }
+  return r;
+}
+function totaisPorCentro(classificados) {
+  const t = {}; let n0 = 0;
+  for (const o of classificados) {
+    if (o.f === 'pagamento') continue;
+    const k = o.c || '';
+    t[k] = (t[k] || 0) + (+o.x.valor || 0);
+    if (!k) n0++;
+  }
+  return {t, indefinidos: n0};
+}
+function servicoDe(x) {
+  const d = semAcento(x.desc);
+  for (const [re, nome, grupo] of SERVICOS) if (re.test(d)) return {nome, grupo};
+  return null;
+}
+/* CENTROS:FIM */
+
+/* ---------- destino dos gastos: estado e gravação ---------- */
+let escolhas = {}, regras = {}, filaSalvar = Promise.resolve(), dlgL = null;
+const cacheMes = new Map();
+const fatKeyDe = it => { const k = /^fat-(.+)-\d{4}-\d{2}$/.exec(it.id); return k ? k[1] : it.id; };
+const nomeCentro = c => c ? CENTROS[c].nome : 'A definir';
+const corCentro = c => c ? CENTROS[c].cor : COR_INDEFINIDO;
+const tituloCurto = it => String(it.titulo || '').replace(/^Fatura\s+/i, '');
+const nomeCurto = d => { const t = String(d || '').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim(); return t.length > 24 ? t.slice(0, 23) + '…' : t; };
+function classificarDoc(it, doc) {
+  if (!doc || !(doc.itens || []).length) return [];
+  return classificar(fatKeyDe(it), doc.itens, escolhas, regras).map(o => ({...o, fat: tituloCurto(it)}));
+}
+async function salvarItensDoc(id, patch) {
+  const {data, error} = await sb.rpc('doc_merge', {p_col: 'itens', p_id: id, p_patch: patch});
+  if (error) throw error;
+  if (data == null) await gravarDocs([{col: 'itens', id, data: patch}]);
+}
+function salvarEm(id, patch) { const p = filaSalvar.then(() => salvarItensDoc(id, patch)); filaSalvar = p.catch(() => {}); return p; }
+function cartoesDoMes(mes) {
+  let c = cacheMes.get(mes); if (c) return c;
+  c = {estado: 'carregando', faturas: []}; cacheMes.set(mes, c);
+  const fats = items.filter(i => ehCartao(i) && ym(i.vencimento) === mes).sort(ordem);
+  Promise.all(fats.map(it => carregarItens(it).then(doc => ({it, doc}), () => ({it, doc: null}))))
+    .then(r => { c.faturas = r; c.estado = 'ok'; if (cur === mes) renderPainelCartoes(); });
+  return c;
+}
+function htmlDestino(cls) {
+  const {t, indefinidos} = totaisPorCentro(cls);
+  const total = Object.values(t).reduce((a, b) => a + b, 0);
+  const ordemC = [...ORDEM_CENTROS, ''].filter(k => Math.abs(t[k] || 0) > 0.004);
+  const pos = ordemC.map(k => Math.max(0, t[k] || 0)), sp = pos.reduce((a, b) => a + b, 0) || 1;
+  const rot = ordemC.map(k => `${nomeCentro(k)} ${fm(t[k])}`).join(', ');
+  return `<div class="dest-bar" role="img" aria-label="${esc(rot)}">${ordemC.map((k, i) => pos[i] > 0 ? `<i style="flex:${(pos[i] / sp).toFixed(4)} 1 0;background:${corCentro(k)}" title="${esc(nomeCentro(k) + ': ' + fm(t[k]))}"></i>` : '').join('')}</div>
+    <ul class="dest-lista">${ordemC.map(k => `<li${k ? '' : ' class="indef"'}><span class="dot" style="background:${corCentro(k)}"></span><span>${esc(nomeCentro(k))}${!k && indefinidos ? ` <small>${indefinidos} ${indefinidos === 1 ? 'lançamento' : 'lançamentos'}</small>` : ''}</span><span class="v num">${fm(t[k])}</span><span class="p num">${total > 0 ? Math.round((t[k] || 0) / total * 100) + '%' : ''}</span></li>`).join('')}</ul>`;
+}
+function htmlServicos(cls) {
+  const s = new Map();
+  for (const o of cls) { const sv = servicoDe(o.x); if (!sv) continue; if (!s.has(sv.nome)) s.set(sv.nome, {...sv, v: 0, n: 0, cartoes: new Set()}); const a = s.get(sv.nome); a.v += +o.x.valor || 0; a.n++; a.cartoes.add(o.fat); }
+  if (!s.size) return {total: 0, html: '<p class="vazio-c">Nenhuma assinatura ou serviço digital nestas faturas.</p>'};
+  let total = 0, h = '';
+  for (const g of ['IA e software', 'Streaming e games', 'Outros serviços']) {
+    const arr = [...s.values()].filter(a => a.grupo === g).sort((a, b) => b.v - a.v); if (!arr.length) continue;
+    const sub = arr.reduce((x, a) => x + a.v, 0); total += sub;
+    h += `<div class="sv-g"><span>${esc(g)}</span><b class="num">${fm(sub)}</b></div><ul class="sv-l">${arr.map(a => `<li><span><span class="sv-n">${esc(a.nome)}</span><small>${a.n} ${a.n === 1 ? 'cobrança' : 'cobranças'}${a.cartoes.size > 1 ? ` · <span class="pill lav">${a.cartoes.size} cartões</span>` : ' · ' + esc([...a.cartoes][0])}</small></span><b class="num">${fm(a.v)}</b></li>`).join('')}</ul>`;
+  }
+  return {total, html: h};
+}
+function renderPainelCartoes() {
+  if (!loaded) return;
+  const [, m] = cur.split('-').map(Number), nomeMes = MES[m - 1];
+  const sub = $('#dest-sub'), corpo = $('#dest-corpo'), ssub = $('#serv-sub'), scorpo = $('#serv-corpo'), bt = $('#dest-abrir');
+  bt.hidden = true;
+  if (!items.some(i => ehCartao(i) && ym(i.vencimento) === cur)) {
+    sub.textContent = ''; corpo.innerHTML = `<p class="vazio-c">Nenhuma fatura de cartão em ${nomeMes}.</p>`; ssub.textContent = ''; scorpo.innerHTML = ''; return;
+  }
+  const c = cartoesDoMes(cur);
+  if (c.estado === 'carregando') { sub.textContent = 'Lendo os lançamentos das faturas…'; corpo.innerHTML = ''; ssub.textContent = ''; scorpo.innerHTML = ''; return; }
+  const comDoc = c.faturas.filter(f => f.doc && (f.doc.itens || []).length);
+  if (!comDoc.length) { sub.textContent = ''; corpo.innerHTML = `<p class="vazio-c">Os lançamentos das faturas de ${nomeMes} ainda não foram enviados.</p>`; ssub.textContent = ''; scorpo.innerHTML = ''; return; }
+  const cls = comDoc.flatMap(f => classificarDoc(f.it, f.doc)).filter(o => o.f !== 'pagamento');
+  const total = cls.reduce((a, o) => a + (+o.x.valor || 0), 0), prev = comDoc.every(f => f.doc.previsto), falt = c.faturas.length - comDoc.length;
+  sub.textContent = `${fm(total)} em ${cls.length} lançamentos de ${comDoc.length} ${comDoc.length === 1 ? 'fatura' : 'faturas'} de ${nomeMes}${prev ? ' (só parcelas já programadas)' : ''}${falt ? ` · ${falt} sem lançamentos enviados` : ''}.`;
+  const ind = cls.filter(o => !o.c), sug = cls.filter(o => o.f === 'sugestao' && o.c);
+  corpo.innerHTML = htmlDestino(cls) + `<div class="dest-pe"><span>${ind.length ? `<b>${ind.length} ${ind.length === 1 ? 'lançamento' : 'lançamentos'} a definir</b> (${fm(soma(ind.map(o => o.x)))})` : '<b>Tudo classificado.</b>'}${sug.length ? ` · ${sug.length} ${sug.length === 1 ? 'sugestão' : 'sugestões'} para confirmar` : ''}</span><button class="btn sm ${ind.length ? 'pri' : ''}" data-classificar="${ind.length ? '1' : ''}">${ind.length ? 'Classificar agora' : 'Ver lançamentos'}</button></div>`;
+  const maiores = ind.slice().sort((a, b) => (+b.x.valor || 0) - (+a.x.valor || 0)).slice(0, 6);
+  if (maiores.length) corpo.innerHTML += `<h4 class="sec rap">Maiores gastos a definir</h4><ul class="lanc rapida">${maiores.map(o => linhaLanc(o, cur.slice(0, 4)).replace('<span class="ld">', `<span class="ld" title="${esc(o.fat)}">`).replace('</small><', ` · ${esc(o.fat)}</small><`)).join('')}</ul>`;
+  bt.hidden = false;
+  const sv = htmlServicos(cls);
+  ssub.textContent = sv.total ? `${fm(sv.total)} nas faturas de ${nomeMes}.` : '';
+  scorpo.innerHTML = sv.html;
+}
+$('#dest-corpo').addEventListener('click', e => { const b = e.target.closest('[data-classificar]'); if (b) abrirLancamentosDoMes(b.dataset.classificar === '1'); });
+$('#dest-abrir').addEventListener('click', () => abrirLancamentosDoMes(false));
+
+/* ---------- lançamentos: uma fatura ou o mês todo ---------- */
+function prepararDlg() {
+  $('#df-q').value = ''; $('#df-filtros').hidden = true; $('#df-cats').innerHTML = ''; $('#df-dest').innerHTML = ''; $('#df-nota').textContent = '';
   $('#df-b').innerHTML = '<p class="m">Carregando lançamentos…</p>';
   if (!$('#dfat').open) $('#dfat').showModal();
-  try { const doc = await carregarItens(it); if (fatAtual === it) renderFatura(doc); }
+}
+async function abrirFatura(it) {
+  fatAtual = it; const [y, m] = ym(it.vencimento).split('-').map(Number), s = st(it);
+  dlgL = {unico: true, it, lista: [], soDefinir: false};
+  $('#df-t').textContent = it.titulo;
+  $('#df-s').textContent = `${MES[m - 1]} de ${y} · vence ${dm(it.vencimento)} · ${fm(it.valor)}${it.estimado ? ' (parcial)' : ''} · ${ROTULO[s]}`;
+  $('#df-acts').innerHTML = (s === 'pago' ? `<button class="btn sm" data-undo="${esc(it.id)}">Desfazer pagamento</button>` : `<button class="btn sm pri" data-pay="${esc(it.id)}">Marcar como pago</button>`) + `<button class="btn sm" data-edit="${esc(it.id)}">Editar</button><button class="btn sm soft" data-confirmar hidden></button>`;
+  prepararDlg();
+  try { const doc = await carregarItens(it); if (fatAtual === it && dlgL && dlgL.it === it) { dlgL.lista = [{it, doc}]; renderLanc(); } }
   catch (e) { if (fatAtual === it) $('#df-b').innerHTML = '<p class="m">Não foi possível carregar os lançamentos agora. Tente de novo em instantes.</p>'; }
 }
-function renderFatura(doc) {
-  const it = fatAtual; if (!it) return;
-  if (!doc || !(doc.itens || []).length) {
-    $('#df-b').innerHTML = `<p class="m">${it.estimado && ym(it.vencimento) >= '2027-01' ? 'Ainda não há parcelas programadas para esta fatura.' : 'Os lançamentos desta fatura ainda não foram enviados.'}</p>`;
-    return;
-  }
-  $('#df-q').hidden = false;
-  const all = doc.itens, compras = all.filter(x => x.tipo !== 'Pagamento'), pags = all.filter(x => x.tipo === 'Pagamento');
-  const tot = soma(compras), dif = Math.abs(tot - (+it.valor || 0)) > 0.009;
-  $('#df-nota').textContent = doc.previsto
-    ? `Parcelas já programadas para esta fatura: ${fm(tot)}. Compras novas ainda vão entrar.`
-    : `${compras.length} lançamentos somando ${fm(tot)}${dif ? `; o total da fatura é ${fm(it.valor)} por causa de pagamentos antecipados, saldo ou créditos da fatura anterior` : ''}.${doc.fonte ? ' Fonte: ' + doc.fonte + '.' : ''}`;
-  const cats = {}; for (const x of compras) cats[x.cat || 'Outros'] = (cats[x.cat || 'Outros'] || 0) + (+x.valor || 0);
-  const top = Object.entries(cats).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]), mx = top.length ? top[0][1] : 1;
-  $('#df-cats').innerHTML = top.length > 1 ? top.slice(0, 8).map(([c, v]) => `<li><span>${esc(c)}</span><span class="tr"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><span class="v num">${fm(v)}</span></li>`).join('') : '';
-  const q = $('#df-q').value.trim().toLowerCase(), yr = ym(it.vencimento).slice(0, 4);
-  const ok = x => !q || `${x.desc} ${x.cat || ''} ${x.cidade || ''}`.toLowerCase().includes(q);
-  const dd = x => { if (!x.data) return ''; const p = parse(x.data); return `${pad(p.d)}/${pad(p.m)}` + (String(p.y) !== yr ? '/' + String(p.y).slice(2) : ''); };
-  const lrow = x => `<li><span class="ld">${esc(dd(x))}</span><span><b>${esc(x.desc)}</b><small>${[x.parc ? 'parcela ' + esc(x.parc) : '', esc(x.cat || ''), esc(x.cidade || '')].filter(Boolean).join(' · ')}</small></span><span class="lv num${(+x.valor) < 0 ? ' neg' : ''}">${fm(x.valor)}</span></li>`;
-  const grupos = new Map();
-  for (const x of compras.filter(ok)) { const k = x.cartao || 'Lançamentos'; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(x); }
-  let h = '';
-  for (const [k, arr] of grupos) h += `<h4>${esc(k)}<span>${arr.length} ${arr.length > 1 ? 'lançamentos' : 'lançamento'} · ${fm(soma(arr))}</span></h4><ul class="lanc">${arr.map(lrow).join('')}</ul>`;
-  const pf = pags.filter(ok);
-  if (pf.length) h += `<h4>Pagamentos recebidos nesta fatura<span>${fm(soma(pf))}</span></h4><ul class="lanc">${pf.map(lrow).join('')}</ul>`;
-  $('#df-b').innerHTML = h || '<p class="m">Nada encontrado com essa busca.</p>';
+function abrirLancamentosDoMes(soDefinir) {
+  const c = cartoesDoMes(cur); if (c.estado !== 'ok') return;
+  const [y, m] = cur.split('-').map(Number);
+  fatAtual = null;
+  dlgL = {unico: false, lista: c.faturas.filter(f => f.doc && (f.doc.itens || []).length), soDefinir: !!soDefinir};
+  $('#df-t').textContent = `Lançamentos das faturas de ${MES[m - 1]} de ${y}`;
+  $('#df-s').textContent = 'Escolha para onde foi cada gasto. O que você marcar vale também para as próximas parcelas da mesma compra.';
+  $('#df-acts').innerHTML = '<button class="btn sm soft" data-confirmar hidden></button>';
+  prepararDlg(); renderLanc();
 }
-$('#df-q').addEventListener('input', () => { if (fatAtual) renderFatura(itensCache.get(fatAtual.id)); });
+function linhaLanc(o, yr) {
+  const x = o.x, dd = (() => { if (!x.data) return ''; const p = parse(x.data); return `${pad(p.d)}/${pad(p.m)}` + (String(p.y) !== yr ? '/' + String(p.y).slice(2) : ''); })();
+  const meta = [x.parc ? 'parcela ' + esc(x.parc) : '', esc(x.cat || ''), esc(x.cidade || '')].filter(Boolean).join(' · ');
+  const nota = o.f !== 'pagamento' && !o.c && o.nota ? `<small class="nota">${esc(o.nota)}</small>` : '';
+  const sel = o.f === 'pagamento' ? '<span></span>' : `<label class="dest-sel ${o.f === 'voce' ? 'f-voce' : 'f-sug'}" style="--c:${corCentro(o.c)}" title="${esc(o.nota || (o.f === 'voce' ? 'Escolhido por você' : 'Sugestão da leitura inicial: confirme ou troque'))}"><i aria-hidden="true"></i><select data-k="${esc(o.chave)}" data-com="${esc(comerciante(x.desc))}" data-nome="${esc(nomeCurto(x.desc))}" aria-label="Para onde foi: ${esc(x.desc)}">${['', ...ORDEM_CENTROS].map(c => `<option value="${c}"${(o.c || '') === c ? ' selected' : ''}>${esc(nomeCentro(c))}</option>`).join('')}</select>${o.f !== 'voce' && o.c ? '<small>sugestão</small>' : ''}</label>`;
+  return `<li><span class="ld">${esc(dd)}</span><span><b>${esc(x.desc)}</b><small>${meta}</small>${nota}</span><span class="lv num${(+x.valor) < 0 ? ' neg' : ''}">${fm(x.valor)}</span>${sel}</li>`;
+}
+function renderLanc() {
+  if (!dlgL) return;
+  const dlg = $('#dfat'), topo = dlg.scrollTop;
+  const blocos = dlgL.lista.map(f => ({...f, cls: classificarDoc(f.it, f.doc)}));
+  if (dlgL.unico) {
+    const it = dlgL.it, doc = blocos[0] && blocos[0].doc;
+    if (!doc || !(doc.itens || []).length) {
+      $('#df-filtros').hidden = true; $('#df-dest').innerHTML = ''; $('#df-cats').innerHTML = '';
+      $('#df-b').innerHTML = `<p class="m">${it.estimado && ym(it.vencimento) >= '2027-01' ? 'Ainda não há parcelas programadas para esta fatura.' : 'Os lançamentos desta fatura ainda não foram enviados.'}</p>`;
+      return;
+    }
+    const compras = doc.itens.filter(x => x.tipo !== 'Pagamento'), tot = soma(compras), dif = Math.abs(tot - (+it.valor || 0)) > 0.009;
+    $('#df-nota').textContent = doc.previsto
+      ? `Parcelas já programadas para esta fatura: ${fm(tot)}. Compras novas ainda vão entrar.`
+      : `${compras.length} lançamentos somando ${fm(tot)}${dif ? `; o total da fatura é ${fm(it.valor)} por causa de pagamentos antecipados, saldo ou créditos da fatura anterior` : ''}.${doc.fonte ? ' Fonte: ' + doc.fonte + '.' : ''}`;
+  } else {
+    const n = blocos.reduce((a, b) => a + b.cls.filter(o => o.f !== 'pagamento').length, 0);
+    $('#df-nota').textContent = `${blocos.length} ${blocos.length === 1 ? 'fatura' : 'faturas'}, ${n} lançamentos.`;
+  }
+  const compras = blocos.flatMap(b => b.cls).filter(o => o.f !== 'pagamento');
+  $('#df-dest').innerHTML = compras.length ? `<h4 class="sec">Para onde foi</h4>` + htmlDestino(compras) : '';
+  const cats = {}; for (const o of compras) cats[o.x.cat || 'Outros'] = (cats[o.x.cat || 'Outros'] || 0) + (+o.x.valor || 0);
+  const top = Object.entries(cats).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]), mx = top.length ? top[0][1] : 1;
+  $('#df-cats').innerHTML = top.length > 1 ? `<li class="sec"><h4>Por tipo de gasto</h4></li>` + top.slice(0, 8).map(([c, v]) => `<li><span>${esc(c)}</span><span class="tr"><i style="width:${(v / mx * 100).toFixed(1)}%"></i></span><span class="v num">${fm(v)}</span></li>`).join('') : '';
+  $('#df-filtros').hidden = false; $('#df-so').setAttribute('aria-pressed', String(!!dlgL.soDefinir));
+  const nSug = compras.filter(o => o.f === 'sugestao' && o.c).length, bc = $('#df-acts [data-confirmar]');
+  if (bc) { bc.hidden = !nSug; bc.textContent = `Confirmar ${nSug} ${nSug === 1 ? 'sugestão' : 'sugestões'}`; }
+  const q = $('#df-q').value.trim().toLowerCase();
+  const ok = o => (!dlgL.soDefinir || (o.f !== 'pagamento' && !o.c)) && (!q || `${o.x.desc} ${o.x.cat || ''} ${o.x.cidade || ''} ${nomeCentro(o.c)}`.toLowerCase().includes(q));
+  let h = '';
+  for (const b of blocos) {
+    const yr = ym(b.it.vencimento).slice(0, 4), comp = b.cls.filter(o => o.f !== 'pagamento' && ok(o)), pags = b.cls.filter(o => o.f === 'pagamento' && ok(o));
+    if (dlgL.unico) {
+      const grupos = new Map();
+      for (const o of comp) { const k = o.x.cartao || 'Lançamentos'; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(o); }
+      for (const [k, arr] of grupos) h += `<h4>${esc(k)}<span>${arr.length} ${arr.length > 1 ? 'lançamentos' : 'lançamento'} · ${fm(soma(arr.map(o => o.x)))}</span></h4><ul class="lanc">${arr.map(o => linhaLanc(o, yr)).join('')}</ul>`;
+      if (pags.length) h += `<h4>Pagamentos recebidos nesta fatura<span>${fm(soma(pags.map(o => o.x)))}</span></h4><ul class="lanc">${pags.map(o => linhaLanc(o, yr)).join('')}</ul>`;
+    } else if (comp.length) {
+      h += `<h4>${esc(b.it.titulo)}<span>vence ${dm(b.it.vencimento)} · ${comp.length} ${comp.length > 1 ? 'lançamentos' : 'lançamento'} · ${fm(soma(comp.map(o => o.x)))}</span></h4><ul class="lanc">${comp.map(o => linhaLanc(o, yr)).join('')}</ul>`;
+    }
+  }
+  $('#df-b').innerHTML = h || `<p class="m">${dlgL.soDefinir ? 'Nada a definir aqui: tudo classificado.' : 'Nada encontrado com essa busca.'}</p>`;
+  dlg.scrollTop = topo;
+}
+$('#df-q').addEventListener('input', renderLanc);
+$('#df-so').addEventListener('click', () => { if (!dlgL) return; dlgL.soDefinir = !dlgL.soDefinir; renderLanc(); });
+$('#dest-corpo').addEventListener('change', e => aoEscolher(e));
+$('#df-b').addEventListener('change', e => aoEscolher(e));
+async function aoEscolher(e) {
+  const s = e.target.closest('select[data-k]'); if (!s) return;
+  const chave = s.dataset.k, v = s.value || '-', antes = escolhas[chave], com = s.dataset.com, nome = s.dataset.nome;
+  escolhas[chave] = v; renderLanc(); renderPainelCartoes();
+  try {
+    await salvarEm('centros', {[chave]: v});
+    if (v !== '-' && regras[com] !== v) toast(`${nome}: ${nomeCentro(v)}`, () => aplicarRegra(com, v, nome), 'Usar em todas iguais');
+  } catch (err) { if (antes === undefined) delete escolhas[chave]; else escolhas[chave] = antes; renderLanc(); renderPainelCartoes(); toast(msgErro(err)); }
+}
+async function aplicarRegra(com, v, nome) {
+  const antes = regras[com]; regras[com] = v; renderLanc(); renderPainelCartoes();
+  try { await salvarEm('regras', {[com]: v}); toast(`Compras de ${nome} vão para ${nomeCentro(v)}, inclusive as próximas`); }
+  catch (err) { if (antes === undefined) delete regras[com]; else regras[com] = antes; renderLanc(); renderPainelCartoes(); toast(msgErro(err)); }
+}
+async function confirmarSugestoes() {
+  if (!dlgL) return;
+  const patch = {};
+  for (const f of dlgL.lista) for (const o of classificarDoc(f.it, f.doc)) if (o.f === 'sugestao' && o.c) patch[o.chave] = o.c;
+  const ks = Object.keys(patch); if (!ks.length) return;
+  const antes = Object.fromEntries(ks.map(k => [k, escolhas[k]]));
+  Object.assign(escolhas, patch); renderLanc(); renderPainelCartoes();
+  const volta = () => { for (const k of ks) { if (antes[k] === undefined) delete escolhas[k]; else escolhas[k] = antes[k]; } renderLanc(); renderPainelCartoes(); };
+  try {
+    await salvarEm('centros', patch);
+    toast(`${ks.length} ${ks.length === 1 ? 'sugestão confirmada' : 'sugestões confirmadas'}`, async () => { volta(); try { await salvarEm('centros', Object.fromEntries(ks.map(k => [k, antes[k] === undefined ? null : antes[k]]))); } catch (e2) { toast(msgErro(e2)); } });
+  } catch (err) { volta(); toast(msgErro(err)); }
+}
 $('#df-acts').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-confirmar')) return confirmarSugestoes();
   const it = items.find(i => i.id === (b.dataset.pay || b.dataset.undo || b.dataset.edit)); if (!it) return;
   $('#dfat').close();
   if (b.dataset.pay) abrirPagamento(it); else if (b.dataset.undo) desfazer(it.id); else abrirNova(it);
 });
-$('#dfat').addEventListener('close', () => { fatAtual = null; });
+$('#dfat').addEventListener('close', () => { fatAtual = null; dlgL = null; });
 
 /* ---------- backup e importação ---------- */
 function abrirBackup() { $('#bk-file').value = ''; $('#bk-res').textContent = ''; $('#bk-err').textContent = ''; $('#bk-imp').disabled = true; importacao = null; $('#dbak').showModal(); }
@@ -1132,7 +1432,7 @@ $('#a-nova').addEventListener('submit', async e => {
   catch (err) { $('#a-nerr').textContent = 'Não foi possível salvar a senha: ' + textoErro(err); }
   $('#a-nok').disabled = false;
 });
-async function sair() { try { await sb.auth.signOut(); } catch (e) {} items = []; loaded = false; itensCache.clear(); planos = null; telaAuth('login'); }
+async function sair() { try { await sb.auth.signOut(); } catch (e) {} items = []; loaded = false; itensCache.clear(); planos = null; escolhas = {}; regras = {}; cacheMes.clear(); telaAuth('login'); }
 $('#sair').addEventListener('click', sair); $('#sair2').addEventListener('click', sair);
 $('#trocar-senha').addEventListener('click', () => { telaAuth('nova-senha'); $('#a-nerr').textContent = ''; $('#a-ncancel').hidden = false; setTimeout(() => $('#a-n1').focus(), 0); });
 $('#a-ncancel').addEventListener('click', () => { $('#a-ncancel').hidden = true; $('#a-n1').value = $('#a-n2').value = ''; entrarNoApp(); });
